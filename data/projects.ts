@@ -193,8 +193,8 @@ export const projects: Project[] = [
     caseStudy: {
       overview: [
         "Designed and evolved a shared Bash deployment engine (v1.5.0) to standardize application releases across six production Docker Compose projects. Project-specific values live in configuration files, while thin wrappers invoke the shared engine.",
-        "The engine supports single- and multi-repository applications, PostgreSQL and MySQL databases, SQLite-backed applications without a database dump, and project-specific build functions.",
-        "It runs on a single deployment host and is operated by one authorized operator. Deployments are initiated and approved by that operator.",
+        "The engine supports single- and multi-repository applications, PostgreSQL and MySQL database dump workflows, and projects with database operations disabled (including SQLite-backed applications). Project-specific build functions accommodate different application requirements.",
+        "The engine runs on a single deployment host and follows a single-operator operating model. Deployments are initiated and approved by the designated operator; caller authentication is not implemented by the engine.",
       ],
       problem: [
         "Separate application deployment scripts allowed validation and recovery behaviour to diverge between projects.",
