@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Shared production deployment engine architecture</title>
+<desc id="desc">An operator invokes a shared Bash deployment engine through a project wrapper and configuration. The engine reviews Git changes, validates backups, builds Docker images, recreates Compose services, checks health and applies guarded rollback logic.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080d1c"/><stop offset="1" stop-color="#111b35"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#182642"/><stop offset="1" stop-color="#101a30"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67a6ff"/></marker>
+  <style>
+    .h{font:700 25px system-ui,sans-serif;fill:#f3f6ff}.s{font:600 17px system-ui,sans-serif;fill:#e7efff}.t{font:14px system-ui,sans-serif;fill:#b8c7df}.m{font:700 13px system-ui,sans-serif;fill:#8dbbff;letter-spacing:1px}.line{stroke:#67a6ff;stroke-width:3;fill:none;marker-end:url(#arrow)}.box{fill:url(#panel);stroke:#35527d;stroke-width:2}
+  </style>
+</defs>
+<rect width="1200" height="675" rx="24" fill="url(#bg)"/>
+<text x="56" y="62" class="m">PRODUCTION OPERATIONS</text><text x="56" y="101" class="h">Shared, configuration-driven deployment engine</text>
+<rect x="56" y="160" width="205" height="112" rx="16" class="box"/><text x="82" y="198" class="s">Operator</text><text x="82" y="228" class="t">Reviews and approves</text><text x="82" y="250" class="t">each deployment</text>
+<rect x="320" y="145" width="250" height="142" rx="16" class="box"/><text x="346" y="184" class="s">Project wrapper</text><text x="346" y="213" class="t">Thin entry point</text><text x="346" y="237" class="t">Project update.conf</text><text x="346" y="261" class="t">Repo-specific settings</text>
+<rect x="632" y="130" width="500" height="174" rx="18" fill="#132a3e" stroke="#2d8a82" stroke-width="2"/><text x="664" y="173" class="m">SHARED ENGINE · BASH v1.5.0</text><text x="664" y="210" class="s">check · status · trust · update</text><text x="664" y="238" class="s">redeploy · rollback</text><text x="664" y="274" class="t">Locking · state · validation · recovery decisions</text>
+<path d="M261 216H315" class="line"/><path d="M570 216H626" class="line"/>
+<rect x="56" y="390" width="310" height="188" rx="16" class="box"/><text x="82" y="430" class="s">Git repositories</text><text x="82" y="462" class="t">Fetch and review incoming commits</text><text x="82" y="488" class="t">Fast-forward-only merge</text><text x="82" y="514" class="t">Restore pre-deploy Git state</text>
+<rect x="445" y="390" width="310" height="188" rx="16" class="box"/><text x="471" y="430" class="s">Database backup path</text><text x="471" y="462" class="t">SSH to database host when enabled</text><text x="471" y="488" class="t">PostgreSQL / MySQL dump</text><text x="471" y="514" class="t">Validate before proceeding</text>
+<rect x="834" y="390" width="310" height="188" rx="16" class="box"/><text x="860" y="430" class="s">Docker Compose workloads</text><text x="860" y="462" class="t">Build images and recreate services</text><text x="860" y="488" class="t">Health verification</text><text x="860" y="514" class="t">Guarded automatic rollback</text>
+<path d="M760 304V344H211V384" class="line"/><path d="M880 304V344H600V384" class="line"/><path d="M1005 304V384" class="line"/>
+<text x="56" y="625" class="t">Conceptual architecture · production identifiers and internal network details intentionally omitted</text>
+</svg>

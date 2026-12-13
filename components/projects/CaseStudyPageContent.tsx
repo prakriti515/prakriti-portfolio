@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CaseStudyBlock } from "@/components/projects/CaseStudyBlock";
+import { ProductionDeploymentCaseStudy } from "@/components/projects/ProductionDeploymentCaseStudy";
 import { CaseStudyGallery } from "@/components/projects/CaseStudyGallery";
 import { InfrastructureDiagramSection } from "@/components/projects/InfrastructureDiagramSection";
 import { ProjectPager } from "@/components/projects/ProjectPager";
@@ -38,6 +39,10 @@ type CaseStudyPageContentProps = {
 };
 
 export function CaseStudyPageContent({ project }: CaseStudyPageContentProps) {
+  if (project.id === "production-deployment-engine") {
+    return <ProductionDeploymentCaseStudy project={project} />;
+  }
+
   const { caseStudy } = project;
   const { previous, next } = getAdjacentProjects(project.id);
   const related = getRelatedProjects(project.id);
