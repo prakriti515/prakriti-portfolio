@@ -188,7 +188,7 @@ export const projects: Project[] = [
       "MySQL",
       "ShellCheck",
     ],
-    githubUrl: "",
+    githubUrl: "https://github.com/prakriti515/production-deployment-engine.git",
     featured: true,
     caseStudy: {
       overview: [
@@ -272,4 +272,125 @@ export const projects: Project[] = [
       gallery: [],
     },
   },
+
+  {
+    id: "chromadb-production-incident-investigation",
+    title: "ChromaDB Production Incident Investigation",
+    description:
+      "Investigated and mitigated a production vector-search failure affecting calculation-related chatbot requests, with evidence-based recovery and configuration corrections.",
+    image: "/images/projects/chromadb-incident-investigation.svg",
+    architecturePreview: "/images/projects/chromadb-incident-investigation.svg",
+    technologies: [
+      "Python",
+      "Django",
+      "Celery",
+      "ChromaDB",
+      "Docker",
+      "Vector Search",
+      "Embeddings",
+    ],
+    githubUrl:
+      "https://github.com/prakriti515/smarthydro-production-incident",
+    featured: true,
+    caseStudy: {
+      overview: [
+        "Investigated a production incident in the SmartHydro ChatNHS application where calculation-related chatbot requests failed during ChromaDB vector retrieval.",
+        "Traced the affected retrieval path, examined the shared vector-store architecture, reviewed backup and recovery options, and implemented a workaround that restored the affected functionality.",
+        "The investigation distinguished confirmed findings from possible contributing factors. The original mechanism responsible for index corruption was not conclusively established.",
+      ],
+      problem: [
+        "Calculation-related requests failed during ChromaDB retrieval with the error: `chromadb.errors.InternalError: Error executing plan: Internal error: Error finding id`.",
+        "The affected retrieval path used the metadata filter `contains_equation=True`.",
+        "Ordinary non-calculation chatbot requests continued working, narrowing the investigation to the calculation-related retrieval path.",
+        "The investigation identified 32 corrupted ChromaDB index entries. Their original corruption mechanism was not conclusively determined.",
+      ],
+      architecture: [
+        "The application used a Django/Daphne backend with Query Router and Query Rewriter components to process chatbot requests.",
+        "Hybrid Search and Dense Search used ChromaDB as the vector store for retrieval.",
+        "Celery background workers and the application backend shared a persistent Docker volume containing ChromaDB data.",
+        "This shared-storage arrangement made concurrent access and vector-store initialization important areas to investigate, without proving either was the original corruption cause.",
+      ],
+      technologyStack: [
+        {
+          category: "Application & Retrieval",
+          items: [
+            "Python",
+            "Django",
+            "Daphne",
+            "Query Router",
+            "Query Rewriter",
+            "Hybrid Search",
+            "Dense Search",
+          ],
+        },
+        {
+          category: "Vector Storage & Background Processing",
+          items: [
+            "ChromaDB",
+            "Celery",
+            "Docker",
+            "Persistent Volumes",
+            "Vector Embeddings",
+          ],
+        },
+      ],
+      implementation: [
+        "Reproduced and isolated the failure around calculation-related retrieval using the `contains_equation=True` metadata filter.",
+        "Reviewed the ChromaDB backup dated 31 August 2026. The backup contained 1,661 records, and an unfiltered similarity search on an isolated restored collection returned three results.",
+        "Restored the ChromaDB collection from the available backup. Backup restoration alone did not resolve the filtered retrieval failure.",
+        "Disabled the problematic equation metadata filter in the affected Query Router and Query Rewriter retrieval path, using an empty filter `{}` as the workaround.",
+        "Reduced Celery concurrency from two workers to one and introduced a process-local `threading.Lock` around vector similarity search as additional concurrency safeguards.",
+        "Identified a separate embedding initialization mismatch: the configured vector dimension was 768, while the default initialization path used a 384-dimensional configuration.",
+        "Corrected vector-store initialization in `embeddings.py` to use the configured `get_embeddings()` implementation rather than `_build_vector_store(None)`.",
+        "Aligned vector-store initialization with the application's configured embedding implementation to avoid using the default embedding configuration.",
+      ],
+      infrastructureDiagram: {
+        src: "/images/projects/chromadb-incident-investigation.svg",
+        alt: "ChromaDB production retrieval architecture, shared persistent storage, incident failure path and remediation workflow.",
+        caption:
+          "Conceptual incident architecture and remediation. The original corruption mechanism was not conclusively established.",
+      },
+      security: [
+        "The investigation focused on retrieval integrity, shared persistent storage, and safe recovery of the affected application functionality.",
+        "The process-local lock coordinates access only within the process where it runs. It does not provide distributed locking across separate containers or processes.",
+        "The case study does not claim that the identified corrupted entries were repaired.",
+      ],
+      monitoring: [
+        "The primary failure signal was the ChromaDB `Error finding id` exception during filtered retrieval.",
+        "The investigation compared calculation-related requests with ordinary chatbot requests to narrow the affected functionality.",
+        "The available evidence documents the failure and remediation, but does not establish quantified improvements in latency, uptime, or long-term stability.",
+      ],
+      backupAndDisasterRecovery: [
+        "An available backup dated 31 August 2026 contained 1,661 records and was restored for investigation and recovery.",
+        "An unfiltered similarity search on an isolated restored collection returned three results.",
+        "The exact filtered-query validation on the isolated backup was not successfully completed.",
+        "Restoring the backup alone did not resolve the affected filtered retrieval path, so the metadata-filter workaround was also required.",
+        "The original 32 corrupted index entries were not demonstrated to have been repaired.",
+      ],
+      challenges: [
+        "Separating the retrieval failure from unrelated application functionality when ordinary chatbot requests continued working.",
+        "Investigating a shared persistent vector-store volume used by both application and background-worker processes.",
+        "Distinguishing concurrency risks and configuration mismatches from a confirmed root cause.",
+        "Restoring application functionality without claiming that the underlying corrupted index entries had been repaired.",
+      ],
+      lessonsLearned: [
+        "A successful backup restore does not necessarily resolve an application-level retrieval failure; the restored data and the exact failing query path must be validated.",
+        "Shared persistent storage requires careful consideration of how multiple processes and containers access the same data.",
+        "A process-local lock must not be mistaken for distributed coordination.",
+        "Embedding configuration must remain consistent between vector creation and retrieval. The investigation identified a separate 768-versus-384-dimensional configuration mismatch.",
+        "Incident reports should distinguish confirmed findings, contributing risks, workarounds, and unverified root-cause hypotheses.",
+      ],
+      futureImprovements: [
+        "Establish and validate a consistent vector-store access and concurrency strategy across all application and worker processes.",
+        "Add automated validation for embedding dimensions and vector-store initialization configuration.",
+        "Introduce repeatable integrity checks for ChromaDB collections and filtered retrieval paths.",
+        "Validate backup restoration using the same filtered queries that failed in production.",
+        "Investigate the original index corruption mechanism before claiming a definitive root cause or permanent fix.",
+      ],
+      validationNote:
+        "The remediation restored calculation-related chatbot functionality according to the incident records. The original corruption mechanism was not conclusively established, the 32 identified entries were not demonstrated to have been repaired, and long-term stability was not quantified.",
+      gallery: [],
+    },
+  },
+
 ];
