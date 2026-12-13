@@ -34,6 +34,7 @@ export type ProjectCaseStudy = {
   lessonsLearned: string[];
   futureImprovements: string[];
   gallery: CaseStudyGalleryItem[];
+  validationNote?: string;
 };
 
 export type Project = {
@@ -170,5 +171,105 @@ export const projects: Project[] = [
       "Centralized observability infrastructure collecting cluster metrics and logs with Grafana dashboards and instant alert channels.",
       ["Prometheus", "Grafana", "Loki", "Promtail", "Alertmanager", "Node Exporter"],
     ),
+  },
+  {
+    id: "production-deployment-engine",
+    title: "Production Shared Deployment Engine",
+    description:
+      "A config-driven Bash deployment engine standardizing controlled releases and recovery workflows across six Docker Compose production projects.",
+    image: "/images/projects/production-deployment-engine.svg",
+    architecturePreview: "/images/projects/production-deployment-engine.svg",
+    technologies: [
+      "Bash",
+      "Linux",
+      "Git",
+      "Docker Compose",
+      "PostgreSQL",
+      "MySQL",
+      "ShellCheck",
+    ],
+    githubUrl: "",
+    featured: true,
+    caseStudy: {
+      overview: [
+        "Designed and evolved a shared Bash deployment engine (v1.5.0) to standardize application releases across six production Docker Compose projects. Project-specific values live in configuration files, while thin wrappers invoke the shared engine.",
+        "The engine supports single- and multi-repository applications, PostgreSQL and MySQL databases, SQLite-backed applications without a database dump, and project-specific build functions.",
+        "It runs on a single deployment host and is operated by one authorized operator. Deployments are initiated and approved by that operator.",
+      ],
+      problem: [
+        "Separate application deployment scripts allowed validation and recovery behaviour to diverge between projects.",
+        "Deployments span different repository layouts, database engines and application build requirements, making a one-size-fits-all command unsafe without configuration boundaries.",
+        "Database migrations make code-only rollback potentially unsafe; recovery must account for whether a migration ran or may have run.",
+        "Multiple production stacks share one Docker host, so deployment operations need project-scoped state and safeguards.",
+      ],
+      architecture: [
+        "Each application has a configuration file and a thin wrapper. The wrapper selects the project configuration and calls the shared deployment engine.",
+        "The engine exposes six commands: check, status, trust, update, redeploy and rollback.",
+        "An update reviews incoming Git commits, creates and validates a pre-deployment database dump when enabled, fast-forward merges the reviewed commit, builds images, recreates containers and verifies application health.",
+        "A per-project lock and recorded deployment state help prevent overlapping runs and support controlled recovery.",
+      ],
+      technologyStack: [
+        {
+          category: "Runtime & Automation",
+          items: ["Bash 4.3+", "Linux", "Git", "Docker Engine", "Docker Compose"],
+        },
+        {
+          category: "Data & Validation",
+          items: ["PostgreSQL", "MySQL", "SQLite", "ShellCheck", "Bash test suite"],
+        },
+      ],
+      implementation: [
+        "Separated shared deployment logic from per-project configuration and wrappers.",
+        "Added fast-forward-only updates to the exact fetched commit after the operator reviews incoming changes.",
+        "Validated database dumps before deployment proceeds: the dump must be valid gzip, exceed the configured minimum size and contain the expected completion marker.",
+        "Added pre- and post-deployment checks, health verification, deployment history and per-project locking.",
+        "Introduced trust, input and build-context scans in report-only mode, plus a hard refusal when an incoming path would overwrite a local untracked or ignored file.",
+      ],
+      infrastructureDiagram: {
+        src: "/images/projects/production-deployment-engine.svg",
+        alt: "Architecture of the shared deployment engine, project configuration, Git repositories, Docker Compose workloads and database backup path.",
+        caption: "Conceptual workflow. It omits production hostnames, project identifiers, addresses and internal paths.",
+      },
+      security: [
+        "Trust, input and build-context findings are reported; they do not block deployment in v1.5.0. A critical control-file change is also reported while the deployment continues.",
+        "The engine refuses defined unsafe states, including invalid database dumps, unexpected Git state, incoming-path collisions and selected migration-related rollback conditions.",
+        "Backup directories are created with mode 700; dumps, run logs, history and state files use mode 600.",
+        "The engine does not authenticate callers and relies on the single-operator model and host filesystem permissions. These controls are not a security guarantee or a substitute for host hardening.",
+      ],
+      monitoring: [
+        "The test suite recorded 165 passed and 0 failed. Tests use real Git with fake Docker, SSH, curl and mail commands in a temporary directory; they do not exercise real image builds, database dumps or container recreation.",
+        "ShellCheck 0.10.0 reported no findings for the engine files. The test runner still had four warnings and 59 notes, so the repository as a whole is not described as ShellCheck-clean.",
+        "Read-only status checks ran through the project wrappers for four of six managed projects and exited successfully. Their summaries contained 22 directory-level group-writable findings; those findings were not remediated in this work.",
+        "Production records show five successful updates on one multi-container Django application during 6–11 December 2026. Production history also records two automatic rollbacks, under earlier engine releases. No manual rollback is recorded.",
+      ],
+      backupAndDisasterRecovery: [
+        "Before an update, a database-enabled project receives a pre-deployment dump. The engine validates the dump before proceeding.",
+        "If Git merge or image build fails, Git is restored to its pre-deployment commit and the running containers remain untouched.",
+        "After containers have been recreated, automatic rollback is attempted only when it is enabled, no migration ran or may have run, and every configured image has a last-good tag.",
+        "If a migration ran or may have run, automatic rollback is withheld. Manual rollback across a migration requires an explicit force option; database restoration remains an operator decision.",
+        "The engine does not restore the database automatically. Manual database restoration has not been exercised in the recorded validation.",
+      ],
+      challenges: [
+        "Supporting different repository layouts, database engines and build requirements without duplicating the deployment workflow.",
+        "Keeping Git state, running containers, image tags and database migration state consistent during failures.",
+        "Distinguishing conditions that must stop a deployment from findings that should be reported for operator review.",
+        "Being precise about what fake-command tests and existing production records prove—and what they do not prove.",
+      ],
+      lessonsLearned: [
+        "Configuration-driven reuse can standardize operations across different applications without forcing every project into an identical repository or database model.",
+        "Rollback is a state-management problem, not simply a command to restore an earlier image. Database migration state changes what recovery is safe.",
+        "Report-first checks provide visibility into real environments before enforcement is considered, but report-only findings must never be presented as blocking controls.",
+        "Automated tests are valuable for control-flow coverage, but they must be complemented by isolated real-environment rehearsal.",
+        "Documentation must distinguish implemented behaviour, observed production evidence and planned validation.",
+      ],
+      futureImprovements: [
+        "A real Docker rehearsal is still pending. The planned rehearsal is isolated from production and uses DB_ENABLED=0; database dump and restore behaviour is therefore outside that rehearsal's scope.",
+        "Candidate v1.5.1 work includes removing the built-in DB_SSH default, correcting the deploy.sh command header, addressing test-runner ShellCheck warnings and reviewing existing trust findings. These changes are not implemented in v1.5.0.",
+        "Migration detection is pattern-based and may not detect a migration that produces none of the signals currently checked.",
+      ],
+      validationNote:
+        "This case study describes the v1.5.0 implementation and the evidence available through 11 December 2026. The isolated Docker rehearsal, manual rollback validation and database restore validation had not been completed at the evidence cutoff.",
+      gallery: [],
+    },
   },
 ];
