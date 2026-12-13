@@ -1,0 +1,113 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">ChromaDB production incident investigation</title>
+<desc id="desc">Production chatbot retrieval architecture, shared ChromaDB persistent storage, metadata-filter retrieval failure, and documented remediation actions. The original corruption mechanism was not conclusively established.</desc>
+
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#080d1c"/>
+    <stop offset="1" stop-color="#111b35"/>
+  </linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#182642"/>
+    <stop offset="1" stop-color="#101a30"/>
+  </linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+    <path d="M0 0L10 5L0 10Z" fill="#67a6ff"/>
+  </marker>
+  <marker id="redArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+    <path d="M0 0L10 5L0 10Z" fill="#ff8585"/>
+  </marker>
+  <style>
+    .h{font:700 25px system-ui,sans-serif;fill:#f3f6ff}
+    .s{font:600 16px system-ui,sans-serif;fill:#e7efff}
+    .t{font:13px system-ui,sans-serif;fill:#b8c7df}
+    .m{font:700 12px system-ui,sans-serif;fill:#8dbbff;letter-spacing:1px}
+    .line{stroke:#67a6ff;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .redline{stroke:#ff8585;stroke-width:3;fill:none;marker-end:url(#redArrow)}
+    .box{fill:url(#panel);stroke:#35527d;stroke-width:2}
+    .alert{fill:#2a1c2b;stroke:#b65c6c;stroke-width:2}
+    .action{fill:#142b32;stroke:#438b83;stroke-width:2}
+  </style>
+</defs>
+
+<rect width="1200" height="675" rx="24" fill="url(#bg)"/>
+
+<text x="52" y="48" class="m">PRODUCTION INCIDENT INVESTIGATION</text>
+<text x="52" y="83" class="h">ChromaDB retrieval failure &amp; recovery</text>
+
+<!-- Architecture section -->
+<text x="52" y="125" class="m">01 / PRODUCTION RETRIEVAL ARCHITECTURE</text>
+
+<rect x="52" y="148" width="150" height="91" rx="13" class="box"/>
+<text x="72" y="181" class="s">User request</text>
+<text x="72" y="207" class="t">Chatbot query</text>
+
+<rect x="236" y="148" width="175" height="91" rx="13" class="box"/>
+<text x="256" y="181" class="s">Django / Daphne</text>
+<text x="256" y="207" class="t">Application backend</text>
+
+<rect x="445" y="140" width="190" height="107" rx="13" class="box"/>
+<text x="465" y="176" class="s">Query processing</text>
+<text x="465" y="201" class="t">Query Router</text>
+<text x="465" y="222" class="t">Query Rewriter</text>
+
+<rect x="669" y="148" width="190" height="91" rx="13" class="box"/>
+<text x="689" y="181" class="s">Search layer</text>
+<text x="689" y="207" class="t">Hybrid / Dense Search</text>
+
+<rect x="893" y="148" width="245" height="91" rx="13" class="box"/>
+<text x="913" y="181" class="s">ChromaDB</text>
+<text x="913" y="207" class="t">Vector retrieval</text>
+
+<path d="M202 193H232" class="line"/>
+<path d="M411 193H441" class="line"/>
+<path d="M635 193H665" class="line"/>
+<path d="M859 193H889" class="line"/>
+
+<!-- Shared storage -->
+<rect x="445" y="273" width="414" height="68" rx="13" class="box"/>
+<text x="465" y="301" class="s">Celery background workers</text>
+<text x="465" y="323" class="t">Shared persistent Docker volume access</text>
+
+<rect x="893" y="273" width="245" height="68" rx="13" class="box"/>
+<text x="913" y="301" class="s">Persistent storage</text>
+<text x="913" y="323" class="t">ChromaDB data volume</text>
+
+<path d="M1015 239V269" class="line"/>
+<path d="M859 307H889" class="line"/>
+<text x="52" y="306" class="t">Backend and Celery shared the same persistent volume.</text>
+
+<!-- Incident section -->
+<text x="52" y="386" class="m">02 / OBSERVED INCIDENT</text>
+
+<rect x="52" y="408" width="345" height="145" rx="14" class="alert"/>
+<text x="75" y="439" class="s">Filtered retrieval failure</text>
+<text x="75" y="469" class="t">contains_equation = true</text>
+<text x="75" y="495" class="t">ChromaDB: Error finding id</text>
+<text x="75" y="523" class="t">32 corrupted index entries identified</text>
+
+<path d="M397 480H430" class="redline"/>
+
+<rect x="445" y="408" width="285" height="145" rx="14" class="box"/>
+<text x="467" y="439" class="s">Investigation findings</text>
+<text x="467" y="469" class="t">Ordinary requests continued working</text>
+<text x="467" y="495" class="t">Backup restore alone was insufficient</text>
+<text x="467" y="523" class="t">Original corruption mechanism unknown</text>
+
+<!-- Remediation section -->
+<text x="765" y="386" class="m">03 / REMEDIATION</text>
+
+<rect x="765" y="408" width="373" height="145" rx="14" class="action"/>
+<text x="788" y="439" class="s">Recovery and configuration changes</text>
+<text x="788" y="466" class="t">• Restored available 31 Aug backup</text>
+<text x="788" y="489" class="t">• Bypassed affected metadata filter</text>
+<text x="788" y="512" class="t">• Celery concurrency reduced to one</text>
+<text x="788" y="535" class="t">• Process-local lock and embedding fix</text>
+
+<!-- Evidence boundary -->
+<rect x="52" y="578" width="1086" height="57" rx="12" fill="#111b30" stroke="#52627e" stroke-width="1.5"/>
+<text x="73" y="602" class="m">VALIDATION BOUNDARY</text>
+<text x="73" y="622" class="t">Calculation-related functionality resumed. The 32 entries were not demonstrated to be repaired;</text>
+<text x="73" y="640" class="t">the original corruption mechanism and long-term stability remained unverified.</text>
+
+</svg>
