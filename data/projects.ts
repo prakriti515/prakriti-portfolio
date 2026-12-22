@@ -126,7 +126,7 @@ export const projects: Project[] = [
     image: "/images/projects/proxmox-platform.svg",
     architecturePreview: "/images/projects/proxmox-platform.svg",
     technologies: ["Proxmox", "Linux", "Networking", "Backup"],
-    githubUrl: "https://github.com/prakriti515",
+    githubUrl: "https://github.com/prakriti515/production-infrastructure-platform",
     featured: true,
     caseStudy: createCaseStudy(
       "Production Infrastructure Platform",
@@ -144,7 +144,7 @@ export const projects: Project[] = [
     image: "/images/projects/docker-platform.svg",
     architecturePreview: "/images/projects/docker-platform.svg",
     technologies: ["Docker", "Nginx", "SSL", "CI/CD"],
-    githubUrl: "https://github.com/prakriti515",
+    githubUrl: "https://github.com/prakriti515/containerized-application-platform",
     featured: true,
     caseStudy: createCaseStudy(
       "Containerized Application Platform",
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     image: "/images/projects/observability-stack.svg",
     architecturePreview: "/images/projects/observability-stack.svg",
     technologies: ["Prometheus", "Grafana", "Loki", "Alertmanager"],
-    githubUrl: "https://github.com/prakriti515",
+    githubUrl: "https://github.com/prakriti515/observability-monitoring-stack.git",
     featured: true,
     caseStudy: createCaseStudy(
       "Observability & Monitoring Stack",

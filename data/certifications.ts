@@ -32,7 +32,7 @@ export const certifications: Certification[] = [
     issuer: "Cisco",
     date: "May 2026",
     credentialId: "28c78e63-c426-4cb7-92e2-24745d68ceef",
-    verifyUrl: "https://www.credly.com/badges/28c78e63-c426-4cb7-92e2-24745d68ceef",
+    verifyUrl: "https://www.credly.com/earner/earned/badge/bad6291f-e979-4588-a42f-671610388014",
     logo: "/images/certifications/cisco.svg",
   },
   {
@@ -63,15 +63,6 @@ export const certifications: Certification[] = [
     logo: "/images/certifications/aws.svg",
   },
   {
-    id: "aws-academy-cloud-foundations",
-    name: "AWS Academy Graduate – Cloud Foundations",
-    issuer: "Amazon Web Services (AWS)",
-    date: "Jun 2024",
-    credentialId: "REPLACE: Credential ID",
-    verifyUrl: "REPLACE: Issuer verification URL",
-    logo: "/images/certifications/aws.svg",
-  },
-  {
     id: "aws-knowledge-architecting",
     name: "AWS Knowledge: Architecting",
     issuer: "Amazon Web Services (AWS)",
@@ -85,8 +76,8 @@ export const certifications: Certification[] = [
     name: "AWS Knowledge: AWS for Games – Cloud Game Development",
     issuer: "AWS for Games",
     date: "Jul 2024",
-    credentialId: "REPLACE: Credential ID",
-    verifyUrl: "REPLACE: Issuer verification URL",
+    credentialId: "",
+    verifyUrl: "https://www.credly.com/badges/0c37bce8-6dd2-4ae0-8b9d-ed31d286b2c1",
     logo: "/images/certifications/aws.svg",
   },
   {
@@ -112,8 +103,8 @@ export const certifications: Certification[] = [
     name: "Introduction to Cybersecurity",
     issuer: "Cisco",
     date: "Mar 2026",
-    credentialId: "REPLACE: Credential ID",
-    verifyUrl: "REPLACE: Issuer verification URL",
+    credentialId: "3b952498-ba1a-4301-983d-365629d8d70b",
+    verifyUrl: "https://www.credly.com/earner/earned/badge/3b952498-ba1a-4301-983d-365629d8d70b",
     logo: "/images/certifications/cisco.svg",
   },
   {
@@ -147,9 +138,9 @@ export const certifications: Certification[] = [
     id: "opswat-icip",
     name: "Introduction to Critical Infrastructure Protection (ICIP)",
     issuer: "OPSWAT",
-    date: "Feb 2026 (expires Feb 2027)",
-    credentialId: "hUz_iuw1Iw",
-    verifyUrl: "REPLACE: Issuer verification URL",
+    date: "Feb 2026",
+    credentialId: "66912f24-6841-4143-a95a-46d73749824e",
+    verifyUrl: "https://www.credly.com/earner/earned/badge/66912f24-6841-4143-a95a-46d73749824e",
     logo: "/images/certifications/opswat.svg",
   },
   {
@@ -158,7 +149,7 @@ export const certifications: Certification[] = [
     issuer: "KodeKloud",
     date: "Jul 2026",
     credentialId: "f9ad6fc9-e0a6-4d6a-ba33-a92080c7adb5",
-    verifyUrl: "https://www.credly.com/badges/f9ad6fc9-e0a6-4d6a-ba33-a92080c7adb5",
+    verifyUrl: "https://engineer.kodekloud.com/certificate-verification/1c02f4f0-f5a1-4339-9088-466b508fa608",
     logo: "/images/certifications/kodekloud.svg",
   },
   {
@@ -167,7 +158,7 @@ export const certifications: Certification[] = [
     issuer: "KodeKloud",
     date: "Feb 2026",
     credentialId: "6a7a0b84-426e-4bd3-9be1-4f7f7f87e6f9",
-    verifyUrl: "https://www.credly.com/badges/6a7a0b84-426e-4bd3-9be1-4f7f7f87e6f9",
+    verifyUrl: "https://engineer.kodekloud.com/certificate-verification/6a7a0b84-426e-4bd3-9be1-4f7f7f87e6f9",
     logo: "/images/certifications/kodekloud.svg",
   },
   {
@@ -176,7 +167,7 @@ export const certifications: Certification[] = [
     issuer: "KodeKloud",
     date: "Feb 2026",
     credentialId: "340afe9a-0c04-4902-83ea-c704ea1278b6",
-    verifyUrl: "https://www.credly.com/badges/340afe9a-0c04-4902-83ea-c704ea1278b6",
+    verifyUrl: "https://engineer.kodekloud.com/certificate-verification/340afe9a-0c04-4902-83ea-c704ea1278b6",
     logo: "/images/certifications/kodekloud.svg",
   },
   {
@@ -185,7 +176,7 @@ export const certifications: Certification[] = [
     issuer: "KodeKloud",
     date: "Feb 2026",
     credentialId: "d3f8f9b2-aac0-48b8-8d61-30e613073020",
-    verifyUrl: "https://www.credly.com/badges/d3f8f9b2-aac0-48b8-8d61-30e613073020",
+    verifyUrl: "https://engineer.kodekloud.com/certificate-verification/d3f8f9b2-aac0-48b8-8d61-30e613073020",
     logo: "/images/certifications/kodekloud.svg",
   },
   {
